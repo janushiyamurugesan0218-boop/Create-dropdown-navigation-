@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dropdown Navigation Menu</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* Navbar */
+.navbar{
+    background:#1e293b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links li a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+}
+
+.nav-links li:hover{
+    background:#334155;
+}
+
+/* Dropdown Menu */
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:200px;
+    background:white;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+    z-index:100;
+}
+
+.dropdown-content a{
+    color:#333 !important;
+    padding:12px 15px;
+    display:block;
+}
+
+.dropdown-content a:hover{
+    background:#f1f1f1;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* Mobile Menu */
+.menu-btn{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        background:#1e293b;
+        position:absolute;
+        top:65px;
+        left:0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links li{
+        width:100%;
+    }
+
+    .dropdown-content{
+        position:static;
+        box-shadow:none;
+    }
+
+    .dropdown:hover .dropdown-content{
+        display:block;
+    }
+}
+
+/* Content */
+.content{
+    text-align:center;
+    margin-top:80px;
+}
+
+.content h1{
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">MyWebsite</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="#">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Services ▼</a>
+
+            <div class="dropdown-content">
+                <a href="#">Web Development</a>
+                <a href="#">UI/UX Design</a>
+                <a href="#">SEO Services</a>
+                <a href="#">Digital Marketing</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="#">Courses ▼</a>
+
+            <div class="dropdown-content">
+                <a href="#">HTML & CSS</a>
+                <a href="#">JavaScript</a>
+                <a href="#">React JS</a>
+                <a href="#">Python</a>
+            </div>
+        </li>
+
+        <li><a href="#">About</a></li>
+
+        <li><a href="#">Contact</a></li>
+
+    </ul>
+
+</nav>
+
+<div class="content">
+    <h1>Responsive Dropdown Navigation</h1>
+    <p>HTML + CSS + JavaScript Dropdown Menu Example</p>
+</div>
+
+<script>
+function toggleMenu(){
+    document
+    .getElementById("navLinks")
+    .classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
